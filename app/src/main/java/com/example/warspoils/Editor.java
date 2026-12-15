@@ -20,5 +20,16 @@ public class Editor extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        Button BtnStatusVoltar = findViewById(R.id.statusVoltar);
+
+        //Voltando para o menu principal
+        BtnStatusVoltar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+            finish();
+            }
+        });
+        }
     }
 }
