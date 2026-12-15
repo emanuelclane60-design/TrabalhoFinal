@@ -1,4 +1,4 @@
-package com.example.warspoils;
+package com.example.warspoils.UI;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -16,12 +16,17 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.warspoils.R;
+import com.example.warspoils.adapter.BossAdapter;
+import com.example.warspoils.dao.BossDAO;
+import com.example.warspoils.model.Boss;
+
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
     private RecyclerView bossList;
     private Boss bossSelecionadoAtual = null;
-    private Banco banco;
+    private BossDAO bossDAO;
     private int idBossSelecionadoSalvo = -1;
     private TextView NomeBoss, Anotacoes, Estrategia, Tentativas, Dificuldade;
 
@@ -56,7 +61,7 @@ public class MainActivity extends AppCompatActivity {
         Button btnBossEdit = findViewById(R.id.bossEdit);
         bossList = findViewById(R.id.bossList);
         bossList.setLayoutManager(new LinearLayoutManager(this));
-        banco = new Banco(this);
+        bossDAO = new BossDAO(this);
 
         // botão para adicionar o boss
         btnBossAdd.setOnClickListener(v -> {
@@ -85,7 +90,7 @@ public class MainActivity extends AppCompatActivity {
                     .setTitle("Confirmar Exclusão")
                     .setMessage("Deseja realmente excluir " + bossSelecionadoAtual.getNome() + "?")
                     .setPositiveButton("Sim", (dialog, which) -> {
-                        banco.excluirBoss(bossSelecionadoAtual.getId());
+                        bossDAO.excluirBoss(bossSelecionadoAtual.getId());
                         limparFicha();
                         carregarLista();
                         Toast.makeText(this, "Boss excluído!", Toast.LENGTH_SHORT).show();
@@ -95,9 +100,9 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    // puxa os dados do boss salvo no Banco.java
+    // puxa os dados do boss salvo no BossDAO.java
     private void carregarLista() {
-        List<Boss> listaDeBosses = banco.listarTodos();
+        List<Boss> listaDeBosses = bossDAO.listarTodos();
 
         BossAdapter adapter = new BossAdapter(listaDeBosses, this::exibirFichaBoss);
         bossList.setAdapter(adapter);

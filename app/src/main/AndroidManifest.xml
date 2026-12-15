@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.WarSpoils">
         <activity
-            android:name=".MainActivity"
+            android:name=".UI.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -22,7 +22,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".Editor"
+            android:name=".UI.Editor"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

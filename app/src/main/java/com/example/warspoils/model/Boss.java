@@ -1,4 +1,4 @@
-package com.example.warspoils;
+package com.example.warspoils.model;
 
 public class Boss {
     private int id;

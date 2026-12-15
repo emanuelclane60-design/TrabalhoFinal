@@ -1,4 +1,4 @@
-package com.example.warspoils;
+package com.example.warspoils.UI;
 
 import android.os.Bundle;
 import android.widget.Button;
@@ -10,6 +10,10 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.example.warspoils.R;
+import com.example.warspoils.dao.BossDAO;
+import com.example.warspoils.model.Boss;
 
 public class Editor extends AppCompatActivity {
 
@@ -32,10 +36,10 @@ public class Editor extends AppCompatActivity {
         EditText stratAdd = findViewById(R.id.stratAdd);
         Button btnSalvar = findViewById(R.id.statusEnvio);
 
-        Banco banco = new Banco(this);
+        BossDAO bossDAO = new BossDAO(this);
         int bossId = getIntent().getIntExtra("BOSS_ID", -1);
         if (bossId != -1) {
-            Boss bossExistente = banco.buscarPorId(bossId);
+            Boss bossExistente = bossDAO.buscarPorId(bossId);
             if (bossExistente != null) {
                 bossNameAdd.setText(bossExistente.getNome());
                 dificuldadeAdd.setText(bossExistente.getDificuldade());
@@ -100,10 +104,10 @@ public class Editor extends AppCompatActivity {
 
             // 5. Salva ou atualiza no SQLite e fecha a tela
             if (bossId == -1) {
-                banco.inserirBoss(new Boss(nome, dificuldade, tentativas, estrategia, notas));
+                bossDAO.inserirBoss(new Boss(nome, dificuldade, tentativas, estrategia, notas));
                 Toast.makeText(Editor.this, "Boss cadastrado com sucesso!", Toast.LENGTH_SHORT).show();
             } else {
-                banco.atualizarBoss(new Boss(bossId, nome, dificuldade, tentativas, estrategia, notas));
+                bossDAO.atualizarBoss(new Boss(bossId, nome, dificuldade, tentativas, estrategia, notas));
                 Toast.makeText(Editor.this, "Boss atualizado com sucesso!", Toast.LENGTH_SHORT).show();
             }
             finish();

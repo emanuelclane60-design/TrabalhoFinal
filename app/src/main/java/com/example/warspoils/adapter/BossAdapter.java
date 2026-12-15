@@ -1,4 +1,4 @@
-package com.example.warspoils;
+package com.example.warspoils.adapter;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -6,6 +6,10 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.warspoils.R;
+import com.example.warspoils.model.Boss;
+
 import java.util.List;
 
 public class BossAdapter extends RecyclerView.Adapter<BossAdapter.BossViewHolder> {
