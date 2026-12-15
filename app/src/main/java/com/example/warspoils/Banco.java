@@ -9,8 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Banco extends SQLiteOpenHelper {
+
     private static final String NOME_BANCO = "trophy_room.db";
     private static final int VERSAO_BANCO = 1;
+
     public Banco(Context context) {
         super(context, NOME_BANCO, null, VERSAO_BANCO);
     }
@@ -21,7 +23,9 @@ public class Banco extends SQLiteOpenHelper {
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "nome TEXT NOT NULL, " +
                 "dificuldade TEXT, " +
-                "tentativas INTEGER)";
+                "tentativas INTEGER, " +
+                "estrategia TEXT, " +
+                "notas TEXT)";
         db.execSQL(sql);
     }
 
@@ -31,19 +35,20 @@ public class Banco extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    //Salva as informações do boss
     public void inserirBoss(Boss boss) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues valores = new ContentValues();
         valores.put("nome", boss.getNome());
         valores.put("dificuldade", boss.getDificuldade());
         valores.put("tentativas", boss.getTentativas());
+        valores.put("estrategia", boss.getEstrategia());
+        valores.put("notas", boss.getNotas());
 
         db.insert("bosses", null, valores);
         db.close();
     }
 
-    //Array para usar na lista dos bosses
+
     public List<Boss> listarTodos() {
         List<Boss> lista = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
@@ -55,13 +60,21 @@ public class Banco extends SQLiteOpenHelper {
                 String nome = cursor.getString(1);
                 String dificuldade = cursor.getString(2);
                 int tentativas = cursor.getInt(3);
+                String estrategia = cursor.getString(4);
+                String notas = cursor.getString(5);
 
-                lista.add(new Boss(id, nome, dificuldade, tentativas));
+                lista.add(new Boss(id, nome, dificuldade, tentativas, estrategia, notas));
             } while (cursor.moveToNext());
         }
 
         cursor.close();
         db.close();
         return lista;
+    }
+
+    public void excluirBoss(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete("bosses", "id = ?", new String[]{String.valueOf(id)});
+        db.close();
     }
 }
