@@ -21,18 +21,6 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <View
-        android:id="@+id/backgroundInfo3"
-        android:layout_width="387dp"
-        android:layout_height="315dp"
-        android:background="#380202"
-        android:backgroundTint="#875E3E"
-        android:layerType="software"
-        android:visibility="visible"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <View
         android:id="@+id/view6"
         android:layout_width="167dp"
         android:layout_height="115dp"
@@ -86,13 +74,28 @@
         android:id="@+id/bossDel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="16dp"
         android:backgroundTint="#E0AD79"
         android:text="Excluir"
         android:textColor="#000000"
         app:cornerRadius="0dp"
         app:layout_constraintBottom_toBottomOf="@+id/backgroundInfo"
         app:layout_constraintEnd_toEndOf="@+id/backgroundInfo"
+        app:layout_constraintHorizontal_bias="0.726"
+        app:layout_constraintStart_toStartOf="@+id/backgroundInfo" />
+
+    <Button
+        android:id="@+id/bossEdit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#E0AD79"
+        android:text="Editar"
+        android:textColor="#000000"
+        app:cornerRadius="0dp"
+        app:layout_constraintBottom_toBottomOf="@+id/backgroundInfo"
+        app:layout_constraintEnd_toEndOf="@+id/backgroundInfo"
+        app:layout_constraintHorizontal_bias="0.26"
         app:layout_constraintStart_toStartOf="@+id/backgroundInfo" />
 
     <Button
@@ -216,9 +219,9 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/bossList"
-        android:layout_width="386dp"
-        android:layout_height="315dp"
+        android:layout_width="384dp"
+        android:layout_height="311dp"
         tools:layout_editor_absoluteX="12dp"
-        tools:layout_editor_absoluteY="315dp" />
+        tools:layout_editor_absoluteY="319dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -2,38 +2,29 @@ package com.example.warspoils;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
-    private ListView bossList;
-    private List<Boss> listaDeBosses;
+    private RecyclerView bossList;
     private Boss bossSelecionadoAtual = null;
     private Banco banco;
-    //puxa os dados do boss salvo no Banco.java
-    private void carregarLista() {
-        listaDeBosses = banco.listarTodos();
+    private int idBossSelecionadoSalvo = -1;
+    private TextView NomeBoss, Anotacoes, Estrategia, Tentativas, Dificuldade;
 
-        ArrayAdapter<Boss> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                listaDeBosses
-        );
-        bossList.setAdapter(adapter);
-    }
-    //esqueci disso para a lista atualizar
     @Override
     protected void onResume() {
         super.onResume();
@@ -45,63 +36,109 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
+        if (savedInstanceState != null) {
+            idBossSelecionadoSalvo = savedInstanceState.getInt("BOSS_ID_SELECIONADO", -1);
+        }
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        //todas as ids
-        TextView NomeBoss = findViewById(R.id.bossName);
-        TextView Anotacoes = findViewById(R.id.notas);
-        TextView Estrategia = findViewById(R.id.strat);
-        TextView Tentativas = findViewById(R.id.tentativas);
-        TextView Dificuldade = findViewById(R.id.dificuldade);
+        // todas as ids
+        NomeBoss = findViewById(R.id.bossName);
+        Anotacoes = findViewById(R.id.notas);
+        Estrategia = findViewById(R.id.strat);
+        Tentativas = findViewById(R.id.tentativas);
+        Dificuldade = findViewById(R.id.dificuldade);
         Button btnExcluir = findViewById(R.id.bossDel);
         Button btnBossAdd = findViewById(R.id.bossAdd);
+        Button btnBossEdit = findViewById(R.id.bossEdit);
         bossList = findViewById(R.id.bossList);
+        bossList.setLayoutManager(new LinearLayoutManager(this));
         banco = new Banco(this);
 
-        //botão para adicionar o boss
-        btnBossAdd.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, Editor.class);
-                startActivity(intent);
+        // botão para adicionar o boss
+        btnBossAdd.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, Editor.class);
+            startActivity(intent);
+        });
+
+        btnBossEdit.setOnClickListener(v -> {
+            if (bossSelecionadoAtual == null) {
+                Toast.makeText(this, "Selecione um boss na lista primeiro!", Toast.LENGTH_SHORT).show();
+                return;
             }
+            Intent intent = new Intent(MainActivity.this, Editor.class);
+            intent.putExtra("BOSS_ID", bossSelecionadoAtual.getId());
+            startActivity(intent);
         });
 
-        //quando clica na lista ela abre o boss selecionado
-        bossList.setOnItemClickListener((parent, view, position, id) -> {
-            bossSelecionadoAtual = listaDeBosses.get(position);
-
-            NomeBoss.setText(bossSelecionadoAtual.getNome());
-            Anotacoes.setText(bossSelecionadoAtual.getNotas());
-            Estrategia.setText(bossSelecionadoAtual.getEstrategia());
-            Tentativas.setText(String.valueOf(bossSelecionadoAtual.getTentativas()));
-            Dificuldade.setText(bossSelecionadoAtual.getDificuldade());
-        });
-
-        //apaga o boss selecionado(ainda nao testei)
+        // apaga o boss selecionado
         btnExcluir.setOnClickListener(v -> {
             if (bossSelecionadoAtual == null) {
-                Toast.makeText(MainActivity.this, "Selecione um boss na lista primeiro!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Selecione um boss na lista primeiro!", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            banco.excluirBoss(bossSelecionadoAtual.getId());
-            bossSelecionadoAtual = null;
-
-            //reseta as informações do boss
-            NomeBoss.setText("Nome do Boss");
-            Anotacoes.setText("");
-            Estrategia.setText("");
-            Tentativas.setText("0");
-            Dificuldade.setText("0");
-
-            carregarLista();
-            Toast.makeText(MainActivity.this, "Boss excluído!", Toast.LENGTH_SHORT).show();
+            new AlertDialog.Builder(this)
+                    .setTitle("Confirmar Exclusão")
+                    .setMessage("Deseja realmente excluir " + bossSelecionadoAtual.getNome() + "?")
+                    .setPositiveButton("Sim", (dialog, which) -> {
+                        banco.excluirBoss(bossSelecionadoAtual.getId());
+                        limparFicha();
+                        carregarLista();
+                        Toast.makeText(this, "Boss excluído!", Toast.LENGTH_SHORT).show();
+                    })
+                    .setNegativeButton("Não", null)
+                    .show();
         });
+    }
 
+    // puxa os dados do boss salvo no Banco.java
+    private void carregarLista() {
+        List<Boss> listaDeBosses = banco.listarTodos();
+
+        BossAdapter adapter = new BossAdapter(listaDeBosses, this::exibirFichaBoss);
+        bossList.setAdapter(adapter);
+
+        if (idBossSelecionadoSalvo != -1) {
+            for (Boss b : listaDeBosses) {
+                if (b.getId() == idBossSelecionadoSalvo) {
+                    exibirFichaBoss(b);
+                    break;
+                }
+            }
+        }
+    }
+
+    private void exibirFichaBoss(Boss boss) {
+        bossSelecionadoAtual = boss;
+        idBossSelecionadoSalvo = boss.getId();
+
+        NomeBoss.setText(boss.getNome());
+        Anotacoes.setText(boss.getNotas());
+        Estrategia.setText(boss.getEstrategia());
+        Tentativas.setText(String.valueOf(boss.getTentativas()));
+        Dificuldade.setText(boss.getDificuldade());
+    }
+
+    private void limparFicha() {
+        bossSelecionadoAtual = null;
+        idBossSelecionadoSalvo = -1;
+
+        NomeBoss.setText("Nome do Boss");
+        Anotacoes.setText("");
+        Estrategia.setText("");
+        Tentativas.setText("0");
+        Dificuldade.setText("0");
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (bossSelecionadoAtual != null) {
+            outState.putInt("BOSS_ID_SELECIONADO", bossSelecionadoAtual.getId());
+        }
     }
 }
