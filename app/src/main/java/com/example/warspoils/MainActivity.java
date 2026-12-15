@@ -20,5 +20,16 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        Button btnBossAdd = findViewById(R.id.bossAdd);
+
+        //Indo para o editor com o botão editar
+        btnBossAdd.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, Editor.class);
+                startActivity(intent);
+            }
+        });
     }
 }
