@@ -33,6 +33,12 @@ public class MainActivity extends AppCompatActivity {
         );
         bossList.setAdapter(adapter);
     }
+    //esqueci disso para a lista atualizar
+    @Override
+    protected void onResume() {
+        super.onResume();
+        carregarLista();
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

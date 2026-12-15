@@ -5,32 +5,32 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000"
+    android:background="#FFFFFF"
     tools:context=".MainActivity">
-
-    <ListView
-        android:id="@+id/bossList"
-        android:layout_width="387dp"
-        android:layout_height="303dp"
-        android:layout_marginBottom="16dp"
-        android:background="#380202"
-        app:layout_constraintBottom_toTopOf="@+id/bossAdd"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
 
     <View
         android:id="@+id/backgroundInfo"
         android:layout_width="387dp"
         android:layout_height="315dp"
         android:background="#380202"
-        android:backgroundTint="#380202"
+        android:backgroundTint="#875E3E"
         android:layerType="software"
         android:visibility="visible"
-        app:layout_constraintBottom_toTopOf="@+id/bossList"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.355" />
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/backgroundInfo3"
+        android:layout_width="387dp"
+        android:layout_height="315dp"
+        android:background="#380202"
+        android:backgroundTint="#875E3E"
+        android:layerType="software"
+        android:visibility="visible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <View
         android:id="@+id/view6"
@@ -38,7 +38,7 @@
         android:layout_height="115dp"
         android:layout_marginStart="18dp"
         android:layout_marginBottom="144dp"
-        android:background="#830000"
+        android:background="#E0AD79"
         app:layout_constraintBottom_toBottomOf="@+id/backgroundInfo"
         app:layout_constraintStart_toStartOf="@+id/backgroundInfo" />
 
@@ -47,7 +47,7 @@
         android:layout_width="166dp"
         android:layout_height="115dp"
         android:layout_marginEnd="18dp"
-        android:background="#830000"
+        android:background="#E0AD79"
         app:layout_constraintBottom_toBottomOf="@+id/view6"
         app:layout_constraintEnd_toEndOf="@+id/backgroundInfo"
         app:layout_constraintTop_toTopOf="@+id/view6" />
@@ -57,7 +57,7 @@
         android:layout_width="167dp"
         android:layout_height="53dp"
         android:layout_marginBottom="84dp"
-        android:background="#830000"
+        android:background="#E0AD79"
         app:layout_constraintBottom_toBottomOf="@+id/backgroundInfo"
         app:layout_constraintEnd_toEndOf="@+id/view6"
         app:layout_constraintStart_toStartOf="@+id/view6" />
@@ -66,7 +66,7 @@
         android:id="@+id/view10"
         android:layout_width="166dp"
         android:layout_height="53dp"
-        android:background="#830000"
+        android:background="#E0AD79"
         app:layout_constraintBottom_toBottomOf="@+id/view9"
         app:layout_constraintEnd_toEndOf="@+id/view8"
         app:layout_constraintStart_toStartOf="@+id/view8"
@@ -77,7 +77,7 @@
         android:layout_width="167dp"
         android:layout_height="37dp"
         android:layout_marginBottom="264dp"
-        android:background="#830000"
+        android:background="#E0AD79"
         app:layout_constraintBottom_toBottomOf="@+id/backgroundInfo"
         app:layout_constraintEnd_toEndOf="@+id/backgroundInfo"
         app:layout_constraintStart_toStartOf="@+id/backgroundInfo" />
@@ -87,7 +87,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="20dp"
-        android:backgroundTint="#920101"
+        android:backgroundTint="#E0AD79"
         android:text="Excluir"
         android:textColor="#000000"
         app:cornerRadius="0dp"
@@ -100,7 +100,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="40dp"
-        android:backgroundTint="#920101"
+        android:backgroundTint="#E0AD79"
         android:text="Adicionar Boss"
         android:textColor="#000000"
         app:cornerRadius="0dp"
@@ -213,5 +213,12 @@
         app:layout_constraintEnd_toEndOf="@+id/view7"
         app:layout_constraintStart_toStartOf="@+id/view7"
         app:layout_constraintTop_toTopOf="@+id/view7" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/bossList"
+        android:layout_width="386dp"
+        android:layout_height="315dp"
+        tools:layout_editor_absoluteX="12dp"
+        tools:layout_editor_absoluteY="315dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
