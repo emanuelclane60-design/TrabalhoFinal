@@ -10,10 +10,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-
 import com.example.warspoils.R;
 import com.example.warspoils.dao.BossDAO;
 import com.example.warspoils.model.Boss;
+import com.example.warspoils.exception.DadosInvalidosException;
+import com.example.warspoils.validator.BossValidator;
 
 public class Editor extends AppCompatActivity {
 
@@ -65,52 +66,41 @@ public class Editor extends AppCompatActivity {
             String tentativasTexto = tentativasAdd.getText().toString().trim();
             String dificuldade = dificuldadeAdd.getText().toString().trim();
 
-            //conferindo se cada campo foi preenchido
-            if (nome.isEmpty()) {
-                bossNameAdd.setError("Preencha o nome do boss!");
-                bossNameAdd.requestFocus();
-                return;
-            }
-            if (dificuldade.isEmpty()) {
-                dificuldadeAdd.setError("Preencha a dificuldade!");
-                dificuldadeAdd.requestFocus();
-                return;
-            }
-            if (tentativasTexto.isEmpty()) {
-                tentativasAdd.setError("Preencha o número de tentativas!");
-                tentativasAdd.requestFocus();
-                return;
-            }
-            if (estrategia.isEmpty()) {
-                stratAdd.setError("Preencha a estratégia!");
-                stratAdd.requestFocus();
-                return;
-            }
-            if (notas.isEmpty()) {
-                notasAdd.setError("Preencha as notas!");
-                notasAdd.requestFocus();
-                return;
-            }
-
-            //validando se tentativas é um numero
-            int tentativas;
             try {
-                tentativas = Integer.parseInt(tentativasTexto);
-            } catch (NumberFormatException e) {
-                tentativasAdd.setError("Digite apenas números!");
-                tentativasAdd.requestFocus();
-                return;
-            }
+                int tentativas = BossValidator.validarCampos(
+                        nome, dificuldade, tentativasTexto, estrategia, notas
+                );
 
-            // 5. Salva ou atualiza no SQLite e fecha a tela
-            if (bossId == -1) {
-                bossDAO.inserirBoss(new Boss(nome, dificuldade, tentativas, estrategia, notas));
-                Toast.makeText(Editor.this, "Boss cadastrado com sucesso!", Toast.LENGTH_SHORT).show();
-            } else {
-                bossDAO.atualizarBoss(new Boss(bossId, nome, dificuldade, tentativas, estrategia, notas));
-                Toast.makeText(Editor.this, "Boss atualizado com sucesso!", Toast.LENGTH_SHORT).show();
+                if (bossId == -1) {
+                    bossDAO.inserirBoss(new Boss(nome, dificuldade, tentativas, estrategia, notas));
+                    Toast.makeText(Editor.this, "Boss cadastrado com sucesso!", Toast.LENGTH_SHORT).show();
+                } else {
+                    bossDAO.atualizarBoss(new Boss(bossId, nome, dificuldade, tentativas, estrategia, notas));
+                    Toast.makeText(Editor.this, "Boss atualizado com sucesso!", Toast.LENGTH_SHORT).show();
+                }
+                finish();
+            } catch (DadosInvalidosException e) {
+                String campo = e.getCampo();
+                if (BossValidator.CAMPO_NOME.equals(campo)) {
+                    bossNameAdd.setError(e.getMessage());
+                    bossNameAdd.requestFocus();
+                } else if (BossValidator.CAMPO_DIFICULDADE.equals(campo)) {
+                    dificuldadeAdd.setError(e.getMessage());
+                    dificuldadeAdd.requestFocus();
+                } else if (BossValidator.CAMPO_TENTATIVAS.equals(campo)) {
+                    tentativasAdd.setError(e.getMessage());
+                    tentativasAdd.requestFocus();
+                } else if (BossValidator.CAMPO_ESTRATEGIA.equals(campo)) {
+                    stratAdd.setError(e.getMessage());
+                    stratAdd.requestFocus();
+                } else if (BossValidator.CAMPO_NOTAS.equals(campo)) {
+                    notasAdd.setError(e.getMessage());
+                    notasAdd.requestFocus();
+                } else {
+                    Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
+                }
             }
-            finish();
         });
+
     }
 }
