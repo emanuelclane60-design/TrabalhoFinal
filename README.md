@@ -1,5 +1,9 @@
 # TrabalhoFinal
 
+Aluno : Emanuel da Costa Lopes
+
+Turma : GW101662
+
 Tema do projeto : um aplicativo para anotar tentativas, estratégias e dificuldades em boss fights
 
 RF01 : O app deve salvar as informações enviadas pelo usuario
