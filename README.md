@@ -17,9 +17,13 @@ Tema do projeto : um aplicativo para anotar tentativas, estratégias e dificulda
 Erros encontrados durante o desenvolvimento
 
 Meu principal inimigo foi o frontend, onde eu esqueci varias vezes de arrumar as contraint e ficava confuso quando os dados apareciam tudo num cantinho
+
 <img width="337" height="751" alt="image" src="https://github.com/user-attachments/assets/ffc0d9ca-3ae4-4c4f-831b-62ece541d30c" />
+
 Durante a parte da programação a lista original não estava carregando, tudo por que eu esqueci de arrumar 3 linhas de codigo
+
 <img width="368" height="451" alt="image" src="https://github.com/user-attachments/assets/ad756590-973d-4a68-b5a9-0ddd19ffbfed" />
+
 o botão para editar as informações levava para a mesma pagina do cadastro de novos bosses ao inves de atualizar os bosses ja existente, isso por causa do jeito que a intent foi programada
 
 para utilizar o aplicativo é bastante simples
