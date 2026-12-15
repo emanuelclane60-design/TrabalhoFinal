@@ -35,19 +35,49 @@ public class Banco extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    public void inserirBoss(Boss boss) {
-        SQLiteDatabase db = this.getWritableDatabase();
+    private ContentValues toContentValues(Boss boss) {
         ContentValues valores = new ContentValues();
         valores.put("nome", boss.getNome());
         valores.put("dificuldade", boss.getDificuldade());
         valores.put("tentativas", boss.getTentativas());
         valores.put("estrategia", boss.getEstrategia());
         valores.put("notas", boss.getNotas());
+        return valores;
+    }
 
-        db.insert("bosses", null, valores);
+    private Boss cursorToBoss(Cursor cursor) {
+        int id = cursor.getInt(0);
+        String nome = cursor.getString(1);
+        String dificuldade = cursor.getString(2);
+        int tentativas = cursor.getInt(3);
+        String estrategia = cursor.getString(4);
+        String notas = cursor.getString(5);
+        return new Boss(id, nome, dificuldade, tentativas, estrategia, notas);
+    }
+
+    public void inserirBoss(Boss boss) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.insert("bosses", null, toContentValues(boss));
         db.close();
     }
 
+    public void atualizarBoss(Boss boss) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.update("bosses", toContentValues(boss), "id = ?", new String[]{String.valueOf(boss.getId())});
+        db.close();
+    }
+
+    public Boss buscarPorId(int id) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM bosses WHERE id = ?", new String[]{String.valueOf(id)});
+        Boss boss = null;
+        if (cursor.moveToFirst()) {
+            boss = cursorToBoss(cursor);
+        }
+        cursor.close();
+        db.close();
+        return boss;
+    }
 
     public List<Boss> listarTodos() {
         List<Boss> lista = new ArrayList<>();
@@ -56,14 +86,7 @@ public class Banco extends SQLiteOpenHelper {
 
         if (cursor.moveToFirst()) {
             do {
-                int id = cursor.getInt(0);
-                String nome = cursor.getString(1);
-                String dificuldade = cursor.getString(2);
-                int tentativas = cursor.getInt(3);
-                String estrategia = cursor.getString(4);
-                String notas = cursor.getString(5);
-
-                lista.add(new Boss(id, nome, dificuldade, tentativas, estrategia, notas));
+                lista.add(cursorToBoss(cursor));
             } while (cursor.moveToNext());
         }
 

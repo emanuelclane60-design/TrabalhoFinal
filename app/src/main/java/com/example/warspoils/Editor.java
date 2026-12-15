@@ -1,7 +1,6 @@
 package com.example.warspoils;
 
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -33,68 +32,81 @@ public class Editor extends AppCompatActivity {
         EditText stratAdd = findViewById(R.id.stratAdd);
         Button btnSalvar = findViewById(R.id.statusEnvio);
 
-        //Voltando para o menu principal
-        BtnStatusVoltar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-            finish();
+        Banco banco = new Banco(this);
+        int bossId = getIntent().getIntExtra("BOSS_ID", -1);
+        if (bossId != -1) {
+            Boss bossExistente = banco.buscarPorId(bossId);
+            if (bossExistente != null) {
+                bossNameAdd.setText(bossExistente.getNome());
+                dificuldadeAdd.setText(bossExistente.getDificuldade());
+                tentativasAdd.setText(String.valueOf(bossExistente.getTentativas()));
+                notasAdd.setText(bossExistente.getNotas());
+                stratAdd.setText(bossExistente.getEstrategia());
+                btnSalvar.setText("Atualizar");
+            } else {
+                Toast.makeText(this, "Boss não encontrado!", Toast.LENGTH_SHORT).show();
+                finish();
+                return;
             }
-        });
+        }
+
+        //Voltando para o menu principal
+        BtnStatusVoltar.setOnClickListener(v -> finish());
 
         //Salvando as informações do boss
-        btnSalvar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String nome = bossNameAdd.getText().toString().trim();
-                String notas = notasAdd.getText().toString().trim();
-                String estrategia = stratAdd.getText().toString().trim();
-                String tentativasTexto = tentativasAdd.getText().toString().trim();
-                String dificuldade = dificuldadeAdd.getText().toString().trim();
+        btnSalvar.setOnClickListener(v -> {
+            String nome = bossNameAdd.getText().toString().trim();
+            String notas = notasAdd.getText().toString().trim();
+            String estrategia = stratAdd.getText().toString().trim();
+            String tentativasTexto = tentativasAdd.getText().toString().trim();
+            String dificuldade = dificuldadeAdd.getText().toString().trim();
 
-                //conferindo se cada campo foi preenchido
-                if (nome.isEmpty()) {
-                    bossNameAdd.setError("Preencha o nome do boss!");
-                    bossNameAdd.requestFocus();
-                    return;
-                }
-                if (dificuldade.isEmpty()) {
-                    dificuldadeAdd.setError("Preencha a dificuldade!");
-                    dificuldadeAdd.requestFocus();
-                    return;
-                }
-                if (tentativasTexto.isEmpty()) {
-                    tentativasAdd.setError("Preencha o número de tentativas!");
-                    tentativasAdd.requestFocus();
-                    return;
-                }
-                if (estrategia.isEmpty()) {
-                    stratAdd.setError("Preencha a estratégia!");
-                    stratAdd.requestFocus();
-                    return;
-                }
-                if (notas.isEmpty()) {
-                    notasAdd.setError("Preencha as notas!");
-                    notasAdd.requestFocus();
-                    return;
-                }
-
-                //validando se tentativas é um numero
-                int tentativas;
-                try {
-                    tentativas = Integer.parseInt(tentativasTexto);
-                } catch (NumberFormatException e) {
-                    tentativasAdd.setError("Digite apenas números!");
-                    tentativasAdd.requestFocus();
-                    return;
-                }
-
-                // 5. Salva no SQLite (RF01 / RF03) e fecha a tela
-                Banco banco = new Banco(Editor.this);
-                banco.inserirBoss(new Boss(nome, dificuldade, tentativas, estrategia, notas));
-
-                Toast.makeText(Editor.this, "Boss cadastrado com sucesso!", Toast.LENGTH_SHORT).show();
-                finish();
+            //conferindo se cada campo foi preenchido
+            if (nome.isEmpty()) {
+                bossNameAdd.setError("Preencha o nome do boss!");
+                bossNameAdd.requestFocus();
+                return;
             }
+            if (dificuldade.isEmpty()) {
+                dificuldadeAdd.setError("Preencha a dificuldade!");
+                dificuldadeAdd.requestFocus();
+                return;
+            }
+            if (tentativasTexto.isEmpty()) {
+                tentativasAdd.setError("Preencha o número de tentativas!");
+                tentativasAdd.requestFocus();
+                return;
+            }
+            if (estrategia.isEmpty()) {
+                stratAdd.setError("Preencha a estratégia!");
+                stratAdd.requestFocus();
+                return;
+            }
+            if (notas.isEmpty()) {
+                notasAdd.setError("Preencha as notas!");
+                notasAdd.requestFocus();
+                return;
+            }
+
+            //validando se tentativas é um numero
+            int tentativas;
+            try {
+                tentativas = Integer.parseInt(tentativasTexto);
+            } catch (NumberFormatException e) {
+                tentativasAdd.setError("Digite apenas números!");
+                tentativasAdd.requestFocus();
+                return;
+            }
+
+            // 5. Salva ou atualiza no SQLite e fecha a tela
+            if (bossId == -1) {
+                banco.inserirBoss(new Boss(nome, dificuldade, tentativas, estrategia, notas));
+                Toast.makeText(Editor.this, "Boss cadastrado com sucesso!", Toast.LENGTH_SHORT).show();
+            } else {
+                banco.atualizarBoss(new Boss(bossId, nome, dificuldade, tentativas, estrategia, notas));
+                Toast.makeText(Editor.this, "Boss atualizado com sucesso!", Toast.LENGTH_SHORT).show();
+            }
+            finish();
         });
-        }
     }
+}
