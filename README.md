@@ -1,20 +1,48 @@
 # TrabalhoFinal
 
+Informação do aluno e do projeto
+
 Aluno : Emanuel da Costa Lopes
 
 Turma : GW101662
 
 Tema do projeto : um aplicativo para anotar tentativas, estratégias e dificuldades em boss fights
 
-| ID | Requisito Funcional | Arquivos / Classes Responsáveis | Caso de Teste / Verificação | Status |
-| **RF01** | O app deve salvar as informações enviadas pelo usuário | `Editor`, `BossDAO`, `BancoHelper`, `Boss` | `deveValidarCamposCorretosERetornarTentativas_RF01_RF03`<br>Teste funcional de persistência no SQLite | Aprovado |
-| **RF02** | O app deve permitir a remoção dos dados enviados pelo usuário | `BossAdapter`, `BossDAO`, `MainActivity` | Teste funcional de exclusão na listagem principal | Aprovado |
-| **RF03** | O app deve permitir cadastrar um boss novo | `Editor`, `BossValidator`, `BossDAO`, `Boss` | `deveValidarCamposCorretosERetornarTentativas_RF01_RF03`<br>`deveLancarExcecaoQuandoBossForNulo_RF01_RF06` | Aprovado |
-| **RF04** | O app deve exibir informações cadastradas do boss selecionado | `BossAdapter`, `Editor`, `BossDAO` | Teste funcional de carregamento dos dados na tela de edição | Aprovado |
-| **RF05** | O app deve listar os bosses cadastrados | `MainActivity`, `BossAdapter`, `BossDAO` | Teste funcional de listagem no `RecyclerView` | Aprovado |
-| **RF06** | O app deve conferir se todos os dados foram cadastrados | `BossValidator`, `DadosInvalidosException`, `Editor` | `deveLancarExcecaoQuandoNomeEstiverVazio_RF06`<br>`deveLancarExcecaoQuandoTentativasNaoForNumero_RF06`<br>`deveLancarExcecaoQuandoTentativasForNegativo_RF06`<br>`deveLancarExcecaoQuandoBossForNulo_RF01_RF06` | Aprovado |
+---Requisitos Funcionais---
 
-Erros encontrados durante o desenvolvimento
+RF01 : O app deve salvar as informações enviadas pelo usuário
+
+RF02 : O app deve permitir a remoção dos dados enviados pelo usuário
+
+RF03 : O app deve permitir cadastrar um boss novo
+
+RF04 : O app deve exibir informações cadastradas do boss selecionado
+
+RF05 : O app deve listar os bosses cadastrados
+
+RF06 : O app deve conferir se todos os dados foram cadastrados
+
+RF07 : O app deve permitir edição dos bosses cadastrados
+
+---Matriz de Rastreabilidade---
+
+Requisito Funcional/Informação/Arquivo/Teste
+
+RF01/Salvar as informações enviadas pelo usuario/`Editor`,`BossDAO`,`BancoHelper`,`Boss`/Teste concluido
+
+RF02/Apagar as informações enviadas pelo usuario/`BossAdapter`, `BossDAO`, `MainActivity`/Teste concluido
+
+RF03/Cadastrar as informações de um Boss novo/`Editor`, `BossValidator`, `BossDAO`, `Boss`/Teste concluido
+
+RF04/Exibir as informações enviadas pelo usuário/`BossAdapter`, `Editor`, `BossDAO`/Teste concluido
+
+RF05/Listar as informações passadas pelo usuario/`MainActivity`, `BossAdapter`, `BossDAO`/Teste concluido
+
+RF06/Validar as informações passadas pelo usuário/`BossValidator`, `DadosInvalidosException`, `Editor`/Teste concluido
+
+RF07/Editar as informações passadas pelo usuário/'`Editor`, `BossValidator`, `BossDAO`, `Boss`,`BossValidator`/Teste concluido
+
+---Erros durante a produção---
 
 Meu principal inimigo foi o frontend, onde eu esqueci varias vezes de arrumar as contraint e ficava confuso quando os dados apareciam tudo num cantinho
 
@@ -25,6 +53,15 @@ Durante a parte da programação a lista original não estava carregando, tudo p
 <img width="368" height="451" alt="image" src="https://github.com/user-attachments/assets/ad756590-973d-4a68-b5a9-0ddd19ffbfed" />
 
 o botão para editar as informações levava para a mesma pagina do cadastro de novos bosses ao inves de atualizar os bosses ja existente, isso por causa do jeito que a intent foi programada
+
+--Correção com o depurador--
+
+<img width="946" height="199" alt="image" src="https://github.com/user-attachments/assets/d8ff61fb-8c15-4af8-b6d4-da612573ac7b" />
+
+o código deveria passar o valor da bossID e o editor ler esse ID e seguir para edição, como não passava nada, ele assumia o id padrão(-1) e seguia para criação de um novo boss
+
+
+---Como Rodar o App---
 
 para utilizar o aplicativo é bastante simples
 
@@ -57,7 +94,7 @@ Interface atualizada com as novas informações
 <img width="379" height="809" alt="image" src="https://github.com/user-attachments/assets/25670a04-d30c-468b-9451-02221d998cb0" />
 
 
-Aparência do aplicativo no inicio do projeto
+---Aparência do aplicativo no inicio do projeto---
 
 ideia que eu pretendia usar de base feita com vibe code
 
